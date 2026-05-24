@@ -201,9 +201,8 @@ export default function Hero() {
   /* ─── GSAP ScrollTrigger ────────────────────────────────────── */
   useEffect(() => {
     const hero = heroRef.current;
-    const stage = stageRef.current;
     const expVid = expVidRef.current;
-    if (!hero || !stage || !expVid) return;
+    if (!hero || !expVid) return;
 
     let st: { kill: () => void } | null = null;
 
@@ -230,9 +229,6 @@ export default function Hero() {
         trigger: hero,
         start: "top top",
         end: `+=${TOTAL_SCROLL_PX}`,
-        pin: stage,
-        pinSpacing: true,
-        anticipatePin: 1,
         onUpdate(self) {
           const p = self.progress;
 
